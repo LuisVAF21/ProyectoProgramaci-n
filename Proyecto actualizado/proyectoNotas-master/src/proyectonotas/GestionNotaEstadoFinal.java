@@ -604,4 +604,15 @@ public class GestionNotaEstadoFinal {
     private void cancelado() {
         JOptionPane.showMessageDialog(null, "Operación cancelada.", TITULO, JOptionPane.INFORMATION_MESSAGE);
     }
+    
+    public int getTotalNotas() {
+        return totalNotas;
+    }
+
+    public Nota obtenerNota(int indice) {
+        if (indice >= 0 && indice < totalNotas) {
+            return notas[indice];
+        }
+        return null;
+    }
 }

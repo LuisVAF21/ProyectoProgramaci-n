@@ -62,7 +62,7 @@ public class ProyectoNotas {
                     gestionNotaEstadoFinal.ejecutarMenu();
                     break;
                 case 7:
-                    menuReportes(gestionProfesor, gestionEstudiante, gestionMatricula);
+                    menuReportes(gestionProfesor, gestionEstudiante, gestionMatricula, gestionNotaEstadoFinal);
                     break;
                 default:
                     break;
@@ -75,11 +75,13 @@ public class ProyectoNotas {
     // Para agregar más reportes: añadir el texto al arreglo, un case nuevo
     // y subir el número de la condición del while (debe ser la posición de "Volver").
     private static void menuReportes(GestionProfesor gestionProfesor,
-            GestionEstudiante gestionEstudiante, GestionMatricula gestionMatricula) {
+            GestionEstudiante gestionEstudiante, GestionMatricula gestionMatricula,
+            GestionNotaEstadoFinal gestionNotaEstadoFinal) {
 
         String[] opciones = {
             "Reporte de Matrículas",
             "Reporte de Profesores",
+            "Reporte de Notas",
             "Volver"
         };
 
@@ -103,10 +105,13 @@ public class ProyectoNotas {
                 case 1:
                     esperarCierre(new JFrameReporteProfesores(gestionProfesor));
                     break;
+                case 2:
+                    esperarCierre(new JFrameReporteNotas(gestionNotaEstadoFinal));
+                    break;
                 default:
                     break;
             }
-        } while (opcion >= 0 && opcion != 2);
+        } while (opcion >= 0 && opcion != 3);
     }
 
     // Muestra la ventana y espera a que se cierre antes de volver al menú
